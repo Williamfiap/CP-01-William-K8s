@@ -86,13 +86,13 @@ As imagens a seguir demonstram: criação do namespace, Pods em execução, Serv
 
 Observação: comandos abaixo foram executados em PowerShell no diretório do projeto.
 
-- Navegar para a pasta do projeto e limpar a tela
+
 ```powershell
 cd Desktop
 cd CP-1-Will
 cls
 ```
-Por quê: entrar no diretório que contém os manifestos e manter o terminal limpo.
+
 
 - Criar e validar o cluster local com kind
 ```powershell
@@ -100,14 +100,14 @@ kind create cluster --name cluster-safebank-will
 kubectl cluster-info --context kind-cluster-safebank-will
 kind get clusters
 ```
-Por quê: criar um cluster Kubernetes local para testes e confirmar que o contexto kubectl aponta para o cluster recém-criado.
+criar um cluster Kubernetes local para testes e confirmar que o contexto kubectl aponta para o cluster recém-criado.
 
 - Criar e checar o namespace de trabalho
 ```powershell
 kubectl create ns safebank-will
 kubectl get ns
 ```
-Por quê: isolar os recursos do projeto em um namespace dedicado e verificar sua criação.
+isolar os recursos do projeto em um namespace dedicado e verificar sua criação.
 
 - Aplicar os manifestos (Pod, Service, Deployment)
 ```powershell
@@ -115,7 +115,7 @@ kubectl apply -f pod.yaml -n safebank-will
 kubectl apply -f service.yaml -n safebank-will
 kubectl apply -f deployment.yaml -n safebank-will
 ```
-Por quê: criar a aplicação (Nginx), expor internamente via Service ClusterIP e gerenciar réplicas via Deployment.
+criar a aplicação (Nginx), expor internamente via Service ClusterIP e gerenciar réplicas via Deployment.
 
 - Inspecionar recursos criados
 ```powershell
@@ -123,23 +123,23 @@ kubectl get pods -n safebank-will
 kubectl get service -n safebank-will
 kubectl get deployment -n safebank-will
 ```
-Por quê: confirmar que os Pods estão em Running, o Service está exposto e o Deployment está ativo.
+confirmar que os Pods estão em Running, o Service está exposto e o Deployment está ativo.
 
 - Acessar a aplicação via port-forward (alternativa local)
 ```powershell
 kubectl port-forward svc/safebank-app 80:80 -n safebank-will
 ```
-Por quê: expor temporariamente a porta do Service para localhost (útil para teste rápido).
+expor temporariamente a porta do Service para localhost (útil para teste rápido).
 
 - Escalar a aplicação e verificar o resultado
 ```powershell
 kubectl scale deployment safebank-app --replicas=15 -n safebank-will
 kubectl get pods -n safebank-will
 ```
-Por quê: demonstrar escalabilidade criando múltiplas réplicas e checar se os Pods sobem corretamente.
+demonstrar escalabilidade criando múltiplas réplicas e checar se os Pods sobem corretamente.
 
 - Registrar o histórico de comandos do terminal
 ```powershell
 doskey /history
 ```
-Por quê: capturar a sequência de comandos executados para evidências (print 7).
+capturar a sequência de comandos executados para evidências (print 7).
